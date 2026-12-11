@@ -17,11 +17,17 @@ def main() -> int:
     if not LINE or not LINE.strip():
         print("error: line is empty", file=sys.stderr)
         return 1
+    if LINE != LINE.strip():
+        print("error: line has leading or trailing whitespace", file=sys.stderr)
+        return 1
     if len(LINE) > MAX_CHARS:
         print(f"error: line is {len(LINE)} chars, over {MAX_CHARS}", file=sys.stderr)
         return 1
     if "\n" in LINE or "\r" in LINE:
         print("error: line must be a single line", file=sys.stderr)
+        return 1
+    if any(ord(ch) < 32 for ch in LINE):
+        print("error: line contains control characters", file=sys.stderr)
         return 1
 
     os.makedirs("/output", exist_ok=True)
